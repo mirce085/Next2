@@ -1,5 +1,6 @@
 import CharacterCard from "@/components/pages/characters/character-card";
 import { CharactersResponse } from "@/components/features/helpers/interfaces/character-props";
+import Counter from "@/components/features/shared/counter/counter";
 
 export default async function Characters() {
     const response = await fetch("https://rickandmortyapi.com/api/character/");
@@ -16,7 +17,7 @@ export default async function Characters() {
 
             <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-6">
                 {data.results.map((character) => (
-                    <CharacterCard key={character.id} character={character} />
+                    <CharacterCard key={character.id} character={character}/>
                 ))}
             </div>
 
@@ -27,6 +28,8 @@ export default async function Characters() {
                     </p>
                 </div>
             )}
+
+            <Counter/>
         </div>
     );
 }
